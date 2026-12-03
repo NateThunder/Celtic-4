@@ -6,7 +6,7 @@ const request = (url, options = {}) => fetch(url, { ...options, headers: { ...op
 const origin = process.argv[2] || "http://127.0.0.1:8787";
 const password = (await readFile(".dev.vars", "utf8")).match(/^ADMIN_PASSWORD=(.+)$/m)?.[1];
 const authorization = `Basic ${Buffer.from(`admin:${password}`).toString("base64")}`;
-for (const route of ["/", "/about", "/music", "/music/charts", "/shop", "/contact"]) {
+for (const route of ["/", "/about", "/music", "/music/charts", "/shop", "/contact", "/media-kit"]) {
   const response = await request(origin + route);
   assert.equal(response.status, 200, route);
   const html = await response.text();

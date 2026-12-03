@@ -80,7 +80,7 @@ export default async function Home() {
               <br />
               rooted in the sound of Scotland
             </p>
-            <Link className="editorial-hero-cta" href="/music">
+            <Link className="editorial-hero-cta" href="/music" data-banner-id="home-hero">
               <span>Listen now</span>
               <span className="editorial-hero-cta-arrow" aria-hidden="true">
                 →
