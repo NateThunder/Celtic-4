@@ -144,9 +144,17 @@ export default async function Home() {
               A Christ-centred collective writing and leading worship shaped by Scripture,
               tradition, and the music of our home.
             </p>
-            <Link className="home-outline-link" href="/about">
-              About the collective
-            </Link>
+            <div className="home-about-links">
+              <Link className="home-outline-link" href="/about">
+                About the collective
+              </Link>
+              <Link className="home-outline-link" href="/epk" data-banner-id="home-epk">
+                Press kit
+              </Link>
+              <Link className="home-outline-link" href="/media-kit" data-banner-id="home-media-kit">
+                Media kit
+              </Link>
+            </div>
           </div>
         </section>
 
