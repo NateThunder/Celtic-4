@@ -5895,5 +5895,6 @@ body.has-open-shop-cart-drawer {
 .home-about-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0 0.75rem;
 }
