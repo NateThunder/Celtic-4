@@ -5890,3 +5890,11 @@ body.has-open-shop-cart-drawer {
     transition: none;
   }
 }
+
+/* Home: About, Press kit and Media kit links side by side */
+.home-about-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.75rem;
+}

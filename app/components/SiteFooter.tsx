@@ -86,6 +86,10 @@ export default function SiteFooter() {
         <p className={styles.legal}>
           © {new Date().getFullYear()} Celtic Worship
         </p>
+        <nav className={styles.utilities} aria-label="Press">
+          <Link href="/media-kit">Media kit</Link>
+          <Link href="/epk">Press kit</Link>
+        </nav>
         <a className={styles.backToTop} href="#top">
           Back to top <span aria-hidden="true">↑</span>
         </a>

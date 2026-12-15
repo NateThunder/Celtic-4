@@ -8,7 +8,7 @@ import styles from "./announcementModal.module.css";
 
 const OPEN_DELAY_MS = 1200;
 // Never over the shop: it covered Add to Cart and lost the shopper's first click.
-const HIDDEN_ON = ["/shop", "/merch", "/admin", "/stem-player"];
+const HIDDEN_ON = ["/shop", "/merch", "/admin", "/stem-player", "/media-kit", "/epk"];
 const DUST_COUNT = 36;
 const MONTAGE_MS = 2600;
 const GLITCH_MS = 420;
@@ -530,6 +530,8 @@ export default function AnnouncementModal() {
                   <div className={`${styles.actions} ${styles.rise}`} style={{ animationDelay: "2.2s" }}>
                     <a
                       className={`${styles.button} ${styles.saveButton}`}
+                      data-banner-id="popup-release"
+                      data-banner-name={announcement.id}
                       href={primary.href}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -589,6 +591,8 @@ export default function AnnouncementModal() {
                   <a
                     className={`${styles.ticket} ${styles.rise}`}
                     style={{ animationDelay: "1.6s" }}
+                    data-banner-id="popup-tickets"
+                    data-banner-name={announcement.id}
                     href={event.tickets.href}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -663,7 +667,7 @@ export default function AnnouncementModal() {
 
       {!open && showBar && bar && (
         <div className={styles.bar} role="region" aria-label="Announcement">
-          <button type="button" className={styles.barText} onClick={reopen}>
+          <button type="button" className={styles.barText} onClick={reopen} data-banner-id="bar-open" data-banner-name={announcement.id}>
             {bar.image && (
               // eslint-disable-next-line @next/next/no-img-element
               <img className={styles.barArt} src={bar.image} alt="" />
@@ -673,7 +677,7 @@ export default function AnnouncementModal() {
               <span className={styles.barKicker}>{bar.text.split(" · ").slice(1).join(" · ")}</span>
             </span>
           </button>
-          <a className={styles.barLink} href={bar.link.href} target="_blank" rel="noopener noreferrer">
+          <a className={styles.barLink} data-banner-id="bar-tickets" data-banner-name={announcement.id} href={bar.link.href} target="_blank" rel="noopener noreferrer">
             {bar.link.label} <span aria-hidden="true">→</span>
           </a>
           <button type="button" className={styles.barClose} aria-label="Hide announcement" onClick={closeBar}>
@@ -686,7 +690,7 @@ export default function AnnouncementModal() {
 
       {!open && showFloat && announcement.float && (
         <div className={`${styles.float} ${floatFly ? styles.floatFly : ""}`} role="region" aria-label="New album" style={floatTop !== null ? { top: floatTop } : undefined}>
-          <a className={styles.floatLink} href={primary.href} target="_blank" rel="noopener noreferrer">
+          <a className={styles.floatLink} data-banner-id="float-release" data-banner-name={announcement.id} href={primary.href} target="_blank" rel="noopener noreferrer">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className={styles.floatArt} src={image.src} alt="" />
             <span className={styles.floatText}>

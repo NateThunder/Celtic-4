@@ -6,6 +6,8 @@ import "./globals.css";
 import SmoothScrollProvider from "./components/SmoothScrollProvider";
 import SiteFooter from "./components/SiteFooter";
 import AnnouncementModal from "./components/AnnouncementModal";
+import Analytics from "./components/Analytics";
+import { CONSENT_DEFAULT_SCRIPT, GTM_ID } from "./lib/analytics";
 
 // Fonts are stored in app/fonts instead of being downloaded from Google during each
 // build, so a slow connection to Google can no longer stall the SiteGround build.
@@ -62,6 +64,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      {GTM_ID ? (
+        <head>
+          {/* Consent Mode v2 defaults, set before Google Tag Manager loads. */}
+          <script id="consent-default" dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SCRIPT }} />
+        </head>
+      ) : null}
       <body
         id="top"
         className={`${geistSans.variable} ${geistMono.variable} ${montserrat.variable} ${anton.variable} ${bebasNeue.variable} antialiased`}
@@ -71,6 +79,7 @@ export default function RootLayout({
           <SiteFooter />
         </SmoothScrollProvider>
         <AnnouncementModal />
+        <Analytics />
         <Script
           src="https://widgetv3.bandsintown.com/main.min.js"
           strategy="afterInteractive"

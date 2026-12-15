@@ -1,0 +1,219 @@
+/* Electronic press kit (Direction B, "Inscription"). Everything is scoped under .epk. */
+.epk{
+  --display:var(--font-bebas-neue),var(--font-anton),Impact,sans-serif;
+  --ui:var(--font-anton),Impact,"Arial Narrow",sans-serif;
+  --body:var(--font-montserrat),system-ui,sans-serif;
+  --ink:#0B0B0A; --ink2:#1B1A17; --ink3:#121210;
+  --line:rgba(255,255,255,.13); --line2:rgba(255,255,255,.28);
+  --paper:#fff; --cream:#EFE6D7; --sand:rgba(255,255,255,.52);
+  --amber:#DC841D; --amber2:#C97B12;
+  /* burnt warm-black and ember tones, lifted from the live site's own
+     texture layer: rgba(21,15,8,.74) over /textures/Paperbackground.png */
+  --burnt:#150F08; --burnt2:#1C1309; --ember:#7A3B0E; --rust:#C2410C;
+  --g:clamp(16px,4vw,64px); --maxw:1320px;
+}
+.epk *{box-sizing:border-box;margin:0;padding:0}
+.epk{position:relative;background:var(--ink);color:var(--paper);font-family:var(--body);
+  font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.epk img{display:block;max-width:100%}
+.epk a{color:inherit}
+.epk .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--g)}
+.epk .eyebrow{font-family:var(--ui);font-size:12px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--amber);display:block}
+/* the page opens on paper, then falls into the dark */
+.epk .cover{background:#BFB5A3;padding:clamp(15px,1.9vw,24px) 0}
+.epk .cover .wrap{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+.epk .ck{font-family:var(--display);font-size:clamp(22px,3vw,38px);line-height:.9;
+  letter-spacing:-.01em;text-transform:uppercase;color:#15110A}
+.epk .cd{font-family:var(--ui);font-size:clamp(10px,.9vw,12px);letter-spacing:.22em;
+  text-transform:uppercase;color:rgba(21,17,10,.56)}
+.epk .slot{border:1px dashed var(--sand);color:var(--sand);font-family:var(--ui);font-size:12px;
+  letter-spacing:.16em;text-transform:uppercase;padding:20px;text-align:center}
+/* a live film grain over everything: makes the page feel photographic,
+   not like CSS on a black rectangle */
+.epk .epk-grain{position:fixed;inset:-150%;z-index:60;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:epk-grain 1.1s steps(6) infinite;will-change:transform}
+@keyframes epk-grain{
+  0%{transform:translate(0,0)}      16%{transform:translate(-3%,-4%)}
+  33%{transform:translate(-6%,2%)}  50%{transform:translate(4%,-3%)}
+  66%{transform:translate(-2%,5%)}  83%{transform:translate(3%,3%)}
+  100%{transform:translate(0,0)}}
+/* a warm wash so the blacks read as film rather than screen */
+.epk .epk-warmth{position:fixed;inset:0;z-index:59;pointer-events:none;mix-blend-mode:soft-light;
+  opacity:.5;background:radial-gradient(120% 80% at 50% 0%, rgba(220,132,29,.5), transparent 62%)}
+
+/* ═════ BURNT TEXTURE ═════
+   Not wallpaper. Three or four bands per page carry it so the eye gets
+   variation between them and the clean black sections either side.
+   Two layers: a low-frequency paper mottle, then ember pooling. */
+.epk .burn{position:relative;background:var(--burnt);isolation:isolate}
+.epk .burn>*{position:relative;z-index:2}
+.epk .burn:before,.epk .burn:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1}
+/* the mottle: fractal noise at low frequency reads as damp paper, not grain */
+.epk .burn:before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.013' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='700' height='700' filter='url(%23m)'/%3E%3C/svg%3E");
+  background-size:760px 760px;mix-blend-mode:overlay;opacity:.42}
+/* ember pooling: warm light bleeding in from the edges */
+.epk .burn:after{mix-blend-mode:soft-light;opacity:.72;
+  background:
+    radial-gradient(70% 58% at 8% 0%,   rgba(194,65,12,.62), transparent 64%),
+    radial-gradient(62% 72% at 96% 42%, rgba(220,132,29,.40), transparent 60%),
+    radial-gradient(90% 48% at 42% 108%,rgba(122,59,14,.52), transparent 66%)}
+/* variations so no two burnt bands look stamped from the same sheet */
+.epk .burn.b2{background:var(--burnt2)}
+.epk .burn.b2:before{background-size:520px 520px;opacity:.36;transform:scaleX(-1)}
+.epk .burn.b2:after{opacity:.6;background:
+  radial-gradient(64% 64% at 92% 4%,  rgba(220,132,29,.52), transparent 62%),
+  radial-gradient(78% 52% at 14% 96%, rgba(194,65,12,.46), transparent 64%)}
+.epk .burn.b3:before{background-size:900px 900px;opacity:.5;transform:rotate(180deg)}
+.epk .burn.b3:after{opacity:.52;background:
+  radial-gradient(52% 70% at 50% 110%, rgba(194,65,12,.58), transparent 60%),
+  radial-gradient(70% 40% at 4% 10%,   rgba(122,59,14,.5),  transparent 62%)}
+/* a hairline ember rule where a burnt band meets clean black */
+.epk .burn{border-top:1px solid rgba(194,65,12,.22)}
+@media (prefers-reduced-motion:reduce){.epk .burn:before{opacity:.3}}
+
+/* things arrive rather than appear */
+.epk .pending{opacity:.42;cursor:default;pointer-events:none;
+  text-decoration:line-through;text-decoration-color:rgba(255,255,255,.3)}
+.epk .epk-rv{opacity:0;transform:translateY(16px);transition:opacity .75s cubic-bezier(.2,.7,.25,1),
+  transform .75s cubic-bezier(.2,.7,.25,1)}
+.epk .epk-rv.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){.epk *{transition:none!important;animation:none!important}
+  .epk .epk-grain{display:none}.epk .epk-rv{opacity:1;transform:none}}
+
+.epk .hero{position:relative;min-height:min(88vh,800px);display:flex;align-items:flex-end;overflow:hidden}
+.epk .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%;
+  animation:epk-drift 34s ease-in-out infinite alternate;will-change:transform}
+@keyframes epk-drift{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.11) translate3d(-1.2%,-1.4%,0)}}
+.epk .hero .v{position:absolute;inset:0;background:linear-gradient(to top,
+  rgba(11,11,10,.98),rgba(11,11,10,.75) 28%,rgba(11,11,10,.2) 60%,rgba(11,11,10,.5))}
+.epk .hero .in{position:relative;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--g) clamp(34px,4.5vw,64px)}
+.epk h1{font-family:var(--display);font-size:clamp(48px,12vw,168px);line-height:.84;
+  letter-spacing:-.04em;text-transform:uppercase;overflow:hidden}
+.epk h1 span{display:block;transform:translateY(102%);animation:epk-wipe 1.05s cubic-bezier(.16,.84,.26,1) .12s forwards}
+@keyframes epk-wipe{to{transform:none}}
+.epk .tl{font-size:clamp(16px,1.9vw,23px);max-width:20em;margin-top:18px;color:var(--cream)}
+.epk .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.epk .btn{font-family:var(--ui);font-size:14px;letter-spacing:.12em;text-transform:uppercase;
+  padding:15px 24px;text-decoration:none;position:relative;display:inline-block;
+  border:0;background:none;color:#fff;transition:color .25s}
+/* brackets sit in the corners and grow to meet on hover */
+.epk .btn:before,.epk .btn:after{content:"";position:absolute;width:13px;height:13px;
+  border:1px solid var(--line2);transition:width .32s cubic-bezier(.2,.75,.25,1),
+  height .32s cubic-bezier(.2,.75,.25,1),border-color .25s;pointer-events:none}
+.epk .btn:before{top:0;left:0;border-right:0;border-bottom:0}
+.epk .btn:after{bottom:0;right:0;border-left:0;border-top:0}
+.epk .btn:hover:before,.epk .btn:hover:after,.epk .btn:focus-visible:before,.epk .btn:focus-visible:after{
+  width:100%;height:100%;border-color:var(--amber)}
+.epk .btn:hover{color:var(--amber)}
+.epk .btn.s{background:var(--amber);color:#000;border-radius:2px}
+.epk .btn.s:before,.epk .btn.s:after{display:none}
+.epk .btn.s:hover{background:#fff;color:#000}
+/* the inscription band */
+.epk .insc{position:relative;overflow:hidden;background:var(--ink2)}
+.epk .insc img{position:absolute;inset:0;width:100%;height:110%;object-fit:cover;
+  object-position:center 40%;filter:grayscale(.55) brightness(.42) contrast(1.12) sepia(.2);will-change:transform}
+.epk .insc .in{position:relative;padding:clamp(48px,6.5vw,104px) 0}
+.epk .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:clamp(22px,3.4vw,54px);
+  margin-top:clamp(26px,3.4vw,46px)}
+.epk .fig .v{font-family:var(--display);font-size:clamp(46px,7.6vw,118px);line-height:.8;
+  letter-spacing:-.045em;font-variant-numeric:tabular-nums;
+  text-shadow:0 1px 0 rgba(255,255,255,.14), 0 -1px 0 rgba(0,0,0,.6)}
+.epk .fig .v em{font-style:normal;color:var(--amber)}
+.epk .fig .k{font-family:var(--body);font-weight:700;font-size:11px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--cream);margin-top:14px;padding-top:12px;border-top:1px solid var(--line2)}
+.epk .fig .s{font-family:var(--body);font-size:11px;color:var(--sand);margin-top:6px}
+/* the 33-channel spine */
+.epk .spine{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,64px);align-items:start}
+.epk .chan{display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(16px,2.4vw,36px)}
+.epk .chan div{display:flex;gap:11px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.epk .chan .n{font-family:var(--display);font-size:16px;color:var(--amber);min-width:22px;letter-spacing:0}
+.epk .chan .m{margin-left:auto;color:var(--sand);font-size:11px;white-space:nowrap}
+.epk section{padding:clamp(44px,5.6vw,92px) 0;border-bottom:1px solid var(--line)}
+.epk h2{font-family:var(--display);font-size:clamp(28px,4.4vw,62px);line-height:.9;
+  text-transform:uppercase;letter-spacing:-.03em;margin:14px 0 24px}
+.epk .two{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(26px,4.6vw,72px);align-items:start}
+.epk p{margin-bottom:14px;max-width:34em}
+.epk .strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.epk .strip figure{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--ink2)}
+.epk .strip img{width:100%;height:100%;object-fit:cover;filter:grayscale(.42) brightness(.76) sepia(.18) saturate(1.12);transition:.55s cubic-bezier(.2,.7,.25,1);transform:scale(1.02)}
+.epk .strip figure:hover img{filter:none;transform:scale(1.08)}
+.epk .strip .lab{position:absolute;left:0;right:0;bottom:0;padding:10px 9px;
+  background:linear-gradient(to top,rgba(11,11,10,.95),transparent)}
+.epk .strip .cn{display:block;font-family:var(--ui);font-size:clamp(9px,.86vw,13px);text-transform:uppercase;line-height:1.04}
+.epk .strip .cr{display:block;font-family:var(--body);font-weight:700;font-size:8.5px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-top:3px}
+.epk .list{list-style:none}
+.epk .list li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;
+  border-bottom:1px solid var(--line);font-size:14.5px}
+.epk .list .y{font-family:var(--body);font-weight:700;font-size:11.5px;color:var(--sand);white-space:nowrap}
+.epk .dl{list-style:none}
+.epk .dl a{display:flex;justify-content:space-between;align-items:center;padding:14px 0;
+  border-bottom:1px solid var(--line);text-decoration:none;font-family:var(--ui);
+  font-size:18px;letter-spacing:.05em;text-transform:uppercase;transition:.15s}
+.epk .dl a:hover{color:var(--amber);padding-left:7px}
+.epk .dl .g{font-family:var(--body);font-weight:700;font-size:10.5px;letter-spacing:.14em;color:var(--sand)}
+.epk .pull{font-family:var(--display);font-size:clamp(24px,3.2vw,42px);line-height:1.04;
+  letter-spacing:-.025em;text-transform:uppercase;margin-top:16px;max-width:14em;
+  border-left:2px solid var(--amber);padding-left:clamp(14px,1.6vw,22px)}
+.epk .pullsrc{font-family:var(--body);font-weight:700;font-size:11px;letter-spacing:.17em;
+  text-transform:uppercase;color:var(--cream);margin-top:14px;padding-left:clamp(16px,1.8vw,24px)}
+.epk .pullsrc span{color:var(--sand);font-weight:400;letter-spacing:.1em}
+.epk .rating{display:flex;align-items:baseline;gap:14px;margin-top:22px;padding-top:18px;
+  border-top:1px solid var(--line)}
+.epk .rating .rv{font-family:var(--display);font-size:clamp(26px,3vw,40px);color:var(--amber);letter-spacing:-.02em}
+.epk .rating .rs{font-family:var(--body);font-weight:700;font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--cream)}
+.epk .rating .rs em{font-style:normal;color:var(--sand);font-weight:400}
+.epk .qslots{display:grid;gap:8px;margin-top:20px}
+.epk .mail{font-family:var(--display);font-size:clamp(26px,4vw,56px);text-transform:uppercase;
+  text-decoration:none;border-bottom:2px solid var(--amber);letter-spacing:-.02em}
+@media(max-width:900px){.epk .two,.epk .spine{grid-template-columns:1fr}
+  .epk .strip{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){.epk h1 span{transform:none}}
+
+/* Additions for the site version */
+.epk{overflow:hidden}
+.epk .hero{min-height:min(92vh,860px)}
+.epk .epk-kicker{margin-bottom:14px}
+.epk .fignote{font-family:var(--body);font-size:11px;color:var(--sand);margin-top:clamp(20px,2.4vw,34px)}
+.epk .list,.epk .dl{margin-top:18px;padding:0}
+.epk .strip{margin-top:20px}
+.epk .livecopy{max-width:34em}
+.epk .spec{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:22px}
+.epk .spec td{padding:9px 0;border-bottom:1px solid var(--line)}
+.epk .spec td:first-child{color:var(--sand)}
+.epk .spec td:last-child{text-align:right}
+.epk .chan{list-style:none;margin-top:14px}
+.epk .chan li{display:flex;gap:11px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.epk .specnote{font-size:12px;color:var(--sand);margin-top:16px;max-width:none}
+.epk .biop{margin-top:14px}
+.epk .press{margin-top:30px}
+.epk .press figure{margin:0}
+.epk .press .more{margin-top:26px}
+.epk section.last{border:none}
+.epk .mailwrap{margin-top:16px}
+.epk .mail{overflow-wrap:anywhere}
+.epk .rights{color:var(--sand);margin-top:18px;font-size:13px}
+.epk .mknote{font-size:13px;color:var(--sand);margin-top:18px}
+.epk .mknote a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
+.epk .btn:focus-visible,.epk .dl a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+/* next show band */
+.epk .gigband{background:var(--amber);color:#120d06}
+.epk .gig{display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding-block:clamp(18px,2.4vw,28px)}
+.epk .gd{display:flex;flex-direction:column;align-items:center;line-height:.85;font-family:var(--display)}
+.epk .gday{font-size:clamp(44px,6vw,76px);letter-spacing:-.03em}
+.epk .gmo{font-size:clamp(16px,1.8vw,22px);text-transform:uppercase;letter-spacing:.08em}
+.epk .gt{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.epk .gigband .eyebrow{color:#120d06;opacity:.7}
+.epk .gv{font-family:var(--display);font-size:clamp(26px,3.4vw,46px);line-height:.95;text-transform:uppercase;letter-spacing:-.02em}
+.epk .gn{font-size:13px;font-weight:600}
+.epk .gigband .btn.s{background:#120d06;color:var(--cream)}
+.epk .gigband .btn.s:hover{background:#fff;color:#000}
+@media(max-width:640px){.epk .gig{flex-wrap:wrap}.epk .gigband .btn.s{width:100%;text-align:center}}
+@media(max-width:560px){.epk .strip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.epk .figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.epk .epk-kicker{color:var(--cream);font-size:13px;letter-spacing:.28em;text-shadow:0 1px 10px rgba(0,0,0,.9)}

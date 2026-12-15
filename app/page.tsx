@@ -80,7 +80,7 @@ export default async function Home() {
               <br />
               rooted in the sound of Scotland
             </p>
-            <Link className="editorial-hero-cta" href="/music">
+            <Link className="editorial-hero-cta" href="/music" data-banner-id="home-hero">
               <span>Listen now</span>
               <span className="editorial-hero-cta-arrow" aria-hidden="true">
                 →
@@ -144,9 +144,17 @@ export default async function Home() {
               A Christ-centred collective writing and leading worship shaped by Scripture,
               tradition, and the music of our home.
             </p>
-            <Link className="home-outline-link" href="/about">
-              About the collective
-            </Link>
+            <div className="home-about-links">
+              <Link className="home-outline-link" href="/about">
+                About the collective
+              </Link>
+              <Link className="home-outline-link" href="/epk" data-banner-id="home-epk">
+                Press kit
+              </Link>
+              <Link className="home-outline-link" href="/media-kit" data-banner-id="home-media-kit">
+                Media kit
+              </Link>
+            </div>
           </div>
         </section>
 
