@@ -5898,3 +5898,10 @@ body.has-open-shop-cart-drawer {
   justify-content: center;
   gap: 0 0.75rem;
 }
+
+/* Menu items that only appear in the phone/tablet drawer (e.g. Media Kit). */
+@media (min-width: 1025px) {
+  .main-nav a.nav-item--mobile-only {
+    display: none !important;
+  }
+}

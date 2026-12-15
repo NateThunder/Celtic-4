@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-const NAV_ITEMS = [
+const NAV_ITEMS: { label: string; href: string; mobileOnly?: boolean }[] = [
   { label: "Home", href: "#home" },
   { label: "Music", href: "/music" },
   { label: "Sheet Music", href: "/music/charts" },
@@ -12,6 +12,8 @@ const NAV_ITEMS = [
   { label: "Shop", href: "/shop" },
   { label: "About", href: "/about" },
   { label: "Press", href: "/epk" },
+  // Phone menu only: the desktop bar has no room, and reaches it through Press.
+  { label: "Media Kit", href: "/media-kit", mobileOnly: true },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -430,7 +432,11 @@ export default function SiteHeader({
           return (
             <a
               key={item.href}
-              className={isActive ? "is-active" : undefined}
+              className={
+                [isActive ? "is-active" : "", item.mobileOnly ? "nav-item--mobile-only" : ""]
+                  .filter(Boolean)
+                  .join(" ") || undefined
+              }
               href={resolvedHref}
               aria-current={isActive ? "page" : undefined}
               onClick={() => {
