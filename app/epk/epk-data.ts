@@ -97,11 +97,14 @@ export const EPK = {
     ["2019", "Homeward"],
   ],
 
-  // Quotes with empty text are not shown. Fill in the Rend Collective quote
-  // (exact wording) and it appears on the page.
+  // The first quote is the lead pull quote. Quotes with empty text are not shown.
   quotes: [
+    {
+      t: "My absolute favourite vocal in Christian music. This is absolutely immaculate Celtic Worship.",
+      s: "Rend Collective",
+      c: "on Come Behold, November 2026",
+    },
     { t: "A very listenable collection of songs.", s: "Never For Nothing", c: "on Harvest" },
-    { t: "", s: "Rend Collective", c: "" },
   ],
   rating: { v: "10/10", s: "Never For Nothing", c: "on Morningtide" },
 
