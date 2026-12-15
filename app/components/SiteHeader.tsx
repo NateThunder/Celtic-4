@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { label: "Videos", href: "/videos" },
   { label: "Shop", href: "/shop" },
   { label: "About", href: "/about" },
+  { label: "Press", href: "/epk" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -424,7 +425,7 @@ export default function SiteHeader({
             !pathname.startsWith("/music/charts");
           const isActive = isHashLink
             ? isHomePath && activeHash === item.href
-            : pathname === item.href || isMusicSection;
+            : pathname === item.href || isMusicSection || (item.href === "/epk" && pathname === "/media-kit");
 
           return (
             <a
