@@ -33,14 +33,18 @@ export const EPK = {
 
   lede: "Celtic Worship are a seven piece from Scotland who set much loved hymns and new worship songs in a Celtic idiom. Fiddle, pipes, guitar and close harmony sit at the heart of the arrangements, drawing on Scottish traditional music without ever losing the congregation.",
 
+  // Highlights, in the order Gus suggested (CW - Les the Legend, 8 Sep 2026).
   recent: [
+    { y: "2026", t: "Praise Gathering, special guests, 5,000 across two nights at Glasgow Royal Concert Hall" },
     { y: "2026", t: "JOY (Celtic Worship Mix) with Martin Smith" },
     { y: "2026", t: "Big Church Festival, Garden Stage" },
-    { y: "2026", t: "He Is Making All Things Right with Stillcreek" },
-    { y: "2025", t: "SEC Armadillo with Keith and Kristyn Getty" },
-    { y: "2025", t: "Harvest, fourth album" },
-    { y: "", t: "BBC One's Songs of Praise, TBN Christmas Specials" },
-    { y: "", t: "Carried worldwide by MultiTracks and Loop Community" },
+    { y: "2025", t: "Special guests of Keith and Kristyn Getty, SEC Armadillo" },
+    { y: "2022", t: "Step FWD Awards: Contemporary Worship Song of the Year (Come Thou Fount)" },
+    { y: "", t: "BBC One's Songs of Praise and Reflections at the Quay" },
+    { y: "", t: "TBN UK series A Celtic Christmas and A Celtic Easter" },
+    { y: "", t: "Premier Praise Easter specials, 2024 and 2025" },
+    { y: "", t: "Headline tours across Scotland and Ireland, including sold-out dates" },
+    { y: "", t: "Four studio albums since 2019, carried worldwide by MultiTracks and Loop Community" },
   ],
 
   liveBody: [
@@ -82,7 +86,7 @@ export const EPK = {
   ],
 
   bio: [
-    "Celtic Worship take hymns that congregations have sung for generations, along with new songs of their own, and set them in the sound of Scottish traditional music.",
+    "A live expression of worship rooted in the sound of Scotland. Celtic Worship take hymns that congregations have sung for generations, along with new songs of their own, and set them in the sound of Scottish traditional music.",
     "The seven piece is built around fiddle, pipes, guitar, bass, drums and close vocal harmony. Very little of it starts on paper. The band arrange collaboratively in the room, which is why the records carry the looseness of a session alongside the discipline of a group who have played these songs together for years.",
     "Harvest, released in October 2025, was written and arranged at Cowfords Farm in Morayshire. Ten tracks, opening with All Creatures of Our God and King and closing on When I Survey, it is the most fully realised thing they have made.",
     "Their arrangements are now carried worldwide by MultiTracks and Loop Community, so a congregation booking the band may already know the material.",
@@ -103,6 +107,16 @@ export const EPK = {
       t: "My absolute favourite vocal in Christian music. This is absolutely immaculate Celtic Worship.",
       s: "Rend Collective",
       c: "on Come Behold, November 2026",
+    },
+    {
+      t: "Some of the most captivating and inventive musicians in Scotland's thriving contemporary music scene.",
+      s: "TBN UK",
+      c: "",
+    },
+    {
+      t: "They have a distinctive sound using heritage instruments to give new life to classic hymns and songs.",
+      s: "Premier Praise",
+      c: "",
     },
     { t: "A very listenable collection of songs.", s: "Never For Nothing", c: "on Harvest" },
   ],
